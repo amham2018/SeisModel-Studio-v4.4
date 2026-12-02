@@ -6,6 +6,8 @@ Browser-based 2D/3D convolutional synthetic seismic modeling and visualization.
 
 Created by Ameur Hamdane · v4.4 · MIT License
 
+**Current release status:** experimental R&D workbench (December 2026). See [validation history](TEST-RESULTS.md) and [development roadmap](ROADMAP.md).
+
 ## Run
 
 Open `index.html` in a modern browser. The application is self-contained; no build, backend, external JavaScript libraries or numerical dataset downloads are needed for modeling. A browser must support Blob-backed Web Workers for parallel generation. Single-thread mode is available.
@@ -17,7 +19,8 @@ Open `index.html` in a modern browser. The application is self-contained; no bui
 - Ricker, Ormsby, Klauder and Gaussian derivative wavelets.
 - Adjustable attenuation, noise, multiples, ghosts, converted-wave and migration-artifact proxies, lateral amplitude imbalance and experimental SRAC/SCAD-style balancing.
 - Live modeling, configurable CPU Web Workers, seismic and velocity palettes, zoom/pan and inline/crossline/time or depth slices.
-- Seismic and interval velocity SEG-Y, combined ZIP, SU, RSF, raw samples, QC/geometry exports and saved projects.
+- Seismic, interval velocity, density and impedance SEG-Y, NumPy and Parquet exports; seismic + velocity ZIP, SU, RSF, raw samples, QC/geometry exports and saved projects.
+- Independent material-body editor, external velocity grid import, orthogonal slice cube, seismic attributes, QC plots, batch training-data generation and numerical self-test controls.
 
 ## GitHub Pages
 
@@ -44,11 +47,7 @@ The new presets are original procedural approximations using stratigraphic inter
 
 General geological context (not numerical model sources): [USGS Energy Resources](https://www.usgs.gov/programs/energy-resources-program), [USGS Coastal and Marine Hazards and Resources](https://www.usgs.gov/programs/coastal-and-marine-hazards-and-resources-program), [USGS Volcano Hazards](https://www.usgs.gov/programs/volcano-hazards-program), and [USGS Water Resources](https://www.usgs.gov/mission-areas/water-resources). Existing benchmark references are retained.
 
-## License
-
-MIT — Copyright (c) 2026 Ameur Hamdane. See `LICENSE`. The full license is also embedded in the HTML.
-
-### Geological anomalies and earth properties
+## Geological effects and earth properties
 
 Choose **Seismic effects only**, **Geological bodies only**, or **Geological bodies + residual effects** in the Earth model tab. Feature strengths default to zero; new sessions default to geological bodies. Older project files without a mode retain seismic-only behavior.
 
@@ -61,6 +60,79 @@ The same piecewise material columns determine depth-domain Vp (m/s), density (g/
 
 These are idealized convolutional bodies, not finite-difference, ray-tracing or full-wave simulations. Residual diffraction and scattering remain analytic proxies; gas shadow is an optional amplitude proxy, and extra gas time pull-down applies only to seismic-only mode. Sampling can miss bodies thinner than the export grid interval. Numerical and browser validation of these new features is pending.
 
-### NumPy and Parquet exports
+## NumPy and Parquet exports
 
 In Export & project, choose seismic, interval velocity, density or acoustic impedance and select NumPy (.npy) or Apache Parquet (.parquet). NumPy stores little-endian float32 arrays in C order, with shape `(nx, ns)` for 2D and `(ny, nx, ns)` for 3D (inline, crossline, sample). NumPy does not embed survey metadata; retain the project JSON or geometry CSV. Parquet stores one row per sample with inline, crossline, X/Y metres, zero-based sample index, depth metres or time seconds, and the selected float32 property. File metadata includes geometry, dimensions and units. Parquet uses uncompressed PLAIN pages and can require substantially more memory and disk space than NPY or SEG-Y. The writers are self-contained; independent reader and browser validation are pending.
+
+## Quick start
+
+1. **Survey geometry:** choose 2D or 3D, lengths, bin sizes, line numbering, origin and azimuth (clockwise from north).
+2. **Earth model:** choose one of 50 model choices or edit custom layers. Expand Geological effects or Geological body editor to add material contrasts.
+3. **Wavelet & sampling:** select depth/time output, sample interval and wavelet.
+4. **Effects & correction:** optionally introduce propagation proxies, noise and lateral amplitude distortion. Advanced spatial effects default to zero.
+5. **Generate:** use live updates or Regenerate now, and select the CPU worker count.
+6. **Export & project:** select the desired property and file format.
+7. **R&D tools:** import external Vp, compute attributes/QC, generate paired ML data or run performance checks. Expand the orthogonal slice viewer below the main viewers.
+
+## Viewers and independent bodies
+
+Earth properties are Vp in m/s, density in g/cm³ and acoustic impedance in MRayl. The default velocity color scale is **1500–5500 m/s**. Density defaults to 0.1–3.5 g/cm³ and impedance to 0–25 MRayl. Each property has independent editable color limits and reset controls; these limits do not modify data.
+
+Under Earth model → Geological body editor, define an ellipsoid or rectangular body with center X/Y/depth, lateral radii, half thickness, Vp, density, rotation and category. X and Y are local survey distances, not absolute map coordinates. Pick a center on the earth canvas or enter coordinates, then Add body or Update selected. Bodies are clipped to the sediment column and later bodies take precedence where they overlap. Category is a descriptive label, not an automatic material preset. Custom bodies are saved in project JSON; imported grids are session-only and override procedural material properties. Polygon drawing and drag/resize handles are not implemented.
+
+The 3D orthogonal slice viewer uses a rotatable canvas projection of three sampled planes, with opacity and seismic threshold controls. It reads current slice positions when rendered. It is not full ray-cast or GPU volume rendering; the velocity depth coordinate is normalized when seismic is in time.
+
+## Advanced spatial effects
+
+| Control | Interpretation |
+|---|---|
+| Spatial Q variation | Lateral modulation of nonzero Q attenuation |
+| Spatial bandwidth variation | Lateral modulation of wavelet bandwidth |
+| Wavelet phase rotation | Windowed Hilbert-transform approximation |
+| Acquisition footprint | Periodic amplitude modulation |
+| Missing inlines / crosslines | Periodic zero-filled traces (0 disables) |
+| Low-frequency noise | Analytic 2 Hz contribution |
+| Local time shift | Smooth lateral shift in milliseconds |
+| Directional illumination | Analytic amplitude modulation, not anisotropic propagation |
+| Local polarity reversal | Spatially controlled sign reversal |
+
+These effects are post-stack proxies, not simulations of acquisition or wave-equation propagation. Phase rotation is applied to the synthesized trace before the added low-frequency noise and final gain controls.
+
+## R&D tools
+
+### External velocity import
+
+Supported inputs: C-order float32 NPY with shape `(nx, nz)` or `(ny, nx, nz)`, and little-endian raw float32 with dimensions inferred from the current survey bins and file length. Specify depth interval in metres and a positive constant density. The importer sets depth-domain geometry and zero water depth; imported Vp overrides procedural earth material. Keep the source file separately because project JSON does not embed the grid. SEG-Y, Parquet, RSF and CSV/XYZ **import** are not implemented.
+
+### Attributes and QC
+
+Compute envelope, instantaneous phase (radians), instantaneous frequency (Hz in time or cycles/m in depth), sweetness, local RMS, local variance, adjacent-trace similarity or current-minus-clean difference. Analytic attributes use a short windowed Hilbert approximation; local statistics use an 11-sample window truncated at edges. Similarity is normalized adjacent-trace correlation, not a full 3D coherence algorithm. Attribute NPY, SEG-Y and Parquet exporters are available; verify metadata and scaling in independent readers.
+
+QC plots show amplitude histogram, a central-trace amplitude spectrum and current/clean trace comparison. The reported reference-to-difference energy ratio includes all enabled effects, not just random noise. Phase spectrum, F-K spectrum, spatial RMS/SNR maps, dip/azimuth, curvature and spectral decomposition remain future work.
+
+### ML dataset generation
+
+Choose 1–1000 realizations. Each ZIP is intended to contain noisy.npy, clean.npy, velocity.npy, density.npy, impedance.npy, body_mask.npy and metadata.json. The mask is binary occupancy of modeled geological bodies, not a per-facies or per-fault label. The seed is incremented per realization; geometry and selected preset are otherwise held fixed, so models are not independently randomized in all parameters. The clean reference keeps body-mode material contrasts while removing modeled seismic effects; verify pairs and material alignment before research use. Current batch synthesis uses direct trace generation rather than the complete lateral-correction pipeline.
+
+Split labels are assigned by realization index (every tenth realization test; preceding realization validation; others train). This is not a leakage-safe geological split, and small batches may contain only training examples. Cancel is checked between realizations. Browser multi-download permission and available RAM/disk space may limit batches.
+
+### Performance and validation
+
+The application reports generation elapsed time and seismic array size. The CPU benchmark times up to 32 traces on one thread. CPU worker generation is chunked and the worker configuration is transferred once per worker. The direct-to-disk NPY option uses the File System Access API where available; it writes an already generated seismic array, not an out-of-core modeling pipeline. WebGPU availability is detected but the engine still uses CPUs.
+
+The numerical self-test button checks deterministic/finite trace samples, an elementary reflection-coefficient identity, NPY magic/alignment, positive material properties and SEG-Y IEEE format code. These checks are not independent reader tests or comprehensive scientific validation. See [TEST-RESULTS.md](TEST-RESULTS.md) for the historical tested baseline and pending checks.
+
+## Technical references
+
+The app's References section also links to the following format specifications and general scientific background (not evidence of numerical validation):
+
+- [NumPy NPY format](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html)
+- [Apache Parquet file format](https://parquet.apache.org/docs/file-format/)
+- [SEG technical standards](https://seg.org/technical-standards/)
+- [SEG Wiki — seismic data analysis](https://wiki.seg.org/wiki/Seismic_Data_Analysis)
+- [MDN Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)
+- [MDN File System API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API)
+
+## License
+
+MIT — Copyright (c) 2026 Ameur Hamdane. See [LICENSE](LICENSE). The full license is also embedded in the HTML.
