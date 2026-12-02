@@ -1,0 +1,25 @@
+# SeisModel Studio — development roadmap
+
+Status: December 2026, experimental v4.4 R&D workbench. The project remains a browser-based, post-stack/post-migration idealized convolutional modeler; no finite-difference or wave-equation solver is planned here.
+
+| Area | Implemented in source | Next development |
+|---|---|---|
+| Geology | 50 model choices, independent ellipsoid/box editor, material contrasts | Freehand polygons, drag/resize, independent categorical masks and more physically accurate bodies |
+| QC | Histogram, central trace spectrum, clean/current comparison, RMS/peak, energy ratio | Phase/F-K spectra, RMS/SNR maps, time-shift and correlation QC |
+| Attributes | Envelope, phase, frequency, sweetness, RMS, variance, adjacent-trace similarity, difference | Dip/azimuth, curvature, true multi-trace coherence, spectral decomposition, relative impedance |
+| Spatial effects | Ten analytic effects | Irregular sampling, explicit aliasing and more accurate spatially varying wavelets |
+| External models | NPY and raw float32 Vp, constant density | SEG-Y, Parquet, RSF, CSV/XYZ, independent density grid and import QC |
+| Visualization | Rotatable projected orthogonal slices | Interactive 3D clipping, dual-dataset display and GPU rendering |
+| ML | Seeded noisy/clean pairs, Vp/density/impedance and binary body mask | Independent geological randomization, facies/fault/salt/gas/karst labels, robust grouped splits, reproducible batch manifests |
+| Performance | CPU workers, chunked trace generation, timing, direct NPY disk output | WebGPU compute, out-of-core volume modeling, streamed Parquet and ZIP64 |
+| Validation | Historical baseline tests; new self-test controls and syntax check | Automated browser regression, independent scientific and file-format tests |
+
+## Priorities
+
+1. Stabilize the experimental upgrade and complete the regression checklist in [TEST-RESULTS.md](TEST-RESULTS.md).
+2. Verify export interoperability, imported model geometry and clean/noisy pairing.
+3. Expand interactive editing, QC and attribute accuracy.
+4. Extend external formats and training labels.
+5. Benchmark and implement larger-volume performance improvements.
+
+Items in the final column are planned, not completed. No delivery dates are promised.
