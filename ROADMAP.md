@@ -23,3 +23,7 @@ Status: December 2026, experimental v4.4 R&D workbench. The project remains a br
 5. Benchmark and implement larger-volume performance improvements.
 
 Items in the final column are planned, not completed. No delivery dates are promised.
+
+## Migration artifact refinement
+
+Enhanced analytic migration smiles are implemented with independent strength, count, aperture, depth range, signed curvature, polarity, frequency scale and effective velocity-error controls. Migration swings remain separate. Focused helper tests passed; end-to-end regression, spatial aliasing and physical calibration remain pending. Optional reflector/fault-linked placement is future work.
