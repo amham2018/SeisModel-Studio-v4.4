@@ -35,12 +35,15 @@ Published model and dataset links appear in the application. See [SEG Open Data]
 
 MIT — Copyright (c) 2026 Ameur Hamdane. See `LICENSE`. The full license is also embedded in the HTML.
 
-### Geological anomaly effects
+### Geological anomalies and earth properties
 
-- Seeded residual diffraction hyperbolas with strength, count and lateral radius.
-- Gas bright spots, amplitude shadows and time pull-down, with configurable body radius and thickness.
-- Karst collapse and irregular scattering proxies with count, radius and relief.
-- Strong impedance beds with selectable polarity, thickness and lateral extent.
-- Shared relative feature depth and gas/impedance body center controls.
+Choose **Seismic effects only**, **Geological bodies only**, or **Geological bodies + residual effects** in Effects. Feature strengths default to zero; new sessions default to geological bodies. Older project files without a mode retain seismic-only behavior.
 
-These are seismic-only convolutional approximations, not changes to the exported interval velocity model or full-wave simulations. Gas pull-down applies in time output; depth output retains the underlying reflector depths.
+- Diffractors: seeded inclusions with radius and relative Vp/density contrasts.
+- Gas: low-velocity, low-density reservoir lenses and optional chimney height.
+- Karst: seeded irregular cavities with selectable absolute Vp/density and collapse relief.
+- Strong impedance: lenses with polarity, thickness and relative material contrasts.
+
+The same piecewise material columns determine depth-domain Vp (m/s), density (g/cm3), impedance (MRayl), normal-incidence reflection coefficients and vertical two-way travel time. In the earth model viewer select a property; in Export select its individual SEG-Y file. The original seismic + velocity ZIP remains available. Overlapping bodies are applied in diffractor, gas, karst, impedance order. Contrasts are bounded to positive material properties; the absolute karst target saturates at 100% strength.
+
+These are idealized convolutional bodies, not finite-difference, ray-tracing or full-wave simulations. Residual diffraction and scattering remain analytic proxies; gas shadow is an optional amplitude proxy, and extra gas time pull-down applies only to seismic-only mode. Sampling can miss bodies thinner than the export grid interval. Numerical and browser validation of these new features is pending.
