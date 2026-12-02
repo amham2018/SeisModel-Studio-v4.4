@@ -1,4 +1,8 @@
-# v4.4 smoke-test results
+# SeisModel Studio v4.4 — validation history
+
+## Original 26-model baseline (historical results)
+
+These results predate the 50-model expansion, geological body changes, NPY/Parquet exporters and experimental R&D tools. They do not establish that the newer revision passes the same tests.
 
 Tested on 2026-12-02 using headless Chromium and Playwright with the exact HTML content loaded directly. Direct local and simulated HTTPS navigation were blocked by the test environment. No hosted deployment was verified.
 
@@ -20,3 +24,36 @@ Tested on 2026-12-02 using headless Chromium and Playwright with the exact HTML 
 | Runtime | No uncaught page errors observed in completed smoke tests |
 
 Not tested exhaustively: individual effects in isolation, all rendering palettes, cancellation under heavy load, large-volume stress/performance, all export formats, Windows browsers, external reference availability, Omega import or hosted GitHub Pages. Numerical fidelity to published datasets is not claimed. Classic ZIP size limitations apply. Tests used the existing v4.4 application without modifying its modeling code.
+
+## R&D upgrade — source inspection, 2026-12-02
+
+Reviewed application blob `27600a910fc21b668538ec02f68ca4510efe3505` (commit `0334a9395628fb81308e699e34e9abc1a1df5191`).
+
+| Check | Observed status |
+|---|---|
+| JavaScript syntax | All seven inline scripts compiled with the JavaScript Function constructor without syntax errors |
+| R&D workflow | Source contains the R&D tab, independent body controls, import, attributes, QC, cube, batch and performance controls |
+| Scientific self-test | Source contains the test handler; it was not executed in a browser |
+| End-to-end browser execution | Not tested for this revision |
+| All 50 models | New 24 models not independently exercised |
+| NPY and Parquet | Independent NumPy/PyArrow read-back pending |
+| New advanced effects and imported models | Numerical validation pending |
+| GPU acceleration | Not implemented; availability detection only |
+
+Syntax and source inspection do not establish runtime correctness.
+
+## Required regression and acceptance tests
+
+- Startup, automatic and manual updates, project save/load, every workflow tab, mobile/desktop layout and browser console errors.
+- All 50 presets in 2D and 3D; monotonic layer boundaries and finite, positive material properties.
+- Analytic single-interface reflectivity, vertical travel time, time/depth sample alignment, body boundaries, overlap and material contrast consistency.
+- Independent body creation, update, delete, picking and project round-trip.
+- Each new spatial effect separately and in combination, including Nyquist/aliasing behavior, missing traces and phase rotation.
+- NPY import/export against known little/big-endian arrays; raw input dimensions; reject malformed and nonphysical grids.
+- SEG-Y trace headers, sample values, units and geometry against an independent reader; NumPy and PyArrow read-back including multi-row-group Parquet.
+- Attributes against analytic signals and known shifts; confirm units, local-window behavior, inline boundaries and reference definitions.
+- Cube rotation, opacity, slice coordinates and thresholds; compare with 2D sections.
+- ML ZIP integrity, seed reproducibility, matching clean/noisy geometry and ground truth, mask semantics, split behavior and cancellation.
+- Single-worker versus multi-worker equality after worker configuration caching; memory, timing, direct-to-disk exports and browser compatibility.
+
+Do not treat planned tests as completed tests. No scientific fidelity to original benchmark models is claimed.
