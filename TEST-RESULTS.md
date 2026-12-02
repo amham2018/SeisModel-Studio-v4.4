@@ -57,3 +57,7 @@ Syntax and source inspection do not establish runtime correctness.
 - Single-worker versus multi-worker equality after worker configuration caching; memory, timing, direct-to-disk exports and browser compatibility.
 
 Do not treat planned tests as completed tests. No scientific fidelity to original benchmark models is claimed.
+
+## Enhanced migration smiles — focused JavaScript tests
+
+Implementation commit: `1065ee8aecb7ef625fe6ed17452f772481608546`. All seven inline scripts passed JavaScript syntax compilation. The actual extracted migration-smile helper and RNG were executed with a controlled constant-velocity event-list stub. All 13 assertions passed: centre time/depth/amplitude, positive curvature, negative curvature, zero curvature, depth/time geometry consistency, taper, aperture cutoff, zero-strength bypass, polarity reversal, linear strength scaling, repeatability, finite 3D values and nominal depth-domain frequency cap. These are unit-level helper tests, not end-to-end modeling tests. Pending: browser UI and project round-trip, real worker execution and worker-count equality, layered and imported models, spatial sampling/aliasing, clean/noisy pairing and independent scientific interpretation.
