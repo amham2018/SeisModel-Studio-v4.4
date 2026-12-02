@@ -12,7 +12,7 @@ Open `index.html` in a modern browser. The application is self-contained; no bui
 
 ## Features
 
-- 26 geological presets and custom structural styles; editable properties and reference links.
+- 50 geological presets and custom structural styles; editable properties and reference links.
 - Post-stack idealized seismic images in time or depth; physical survey geometry and rotated XY coordinates.
 - Ricker, Ormsby, Klauder and Gaussian derivative wavelets.
 - Adjustable attenuation, noise, multiples, ghosts, converted-wave and migration-artifact proxies, lateral amplitude imbalance and experimental SRAC/SCAD-style balancing.
@@ -21,7 +21,7 @@ Open `index.html` in a modern browser. The application is self-contained; no bui
 
 ## GitHub Pages
 
-Upload the contents of this package to a public repository named `SeisModel-Studio`. Set Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save. The expected project URL after successful publication is `https://amham2018.github.io/SeisModel-Studio/`. The `.nojekyll` file bypasses Jekyll processing. Do not upload the ZIP itself as the website.
+The application is published from `main` at [the live website](https://amham2018.github.io/SeisModel-Studio-v4.4/). Updates automatically trigger GitHub Pages deployment. The `.nojekyll` file bypasses Jekyll processing.
 
 ## Model assumptions and limitations
 
@@ -30,6 +30,19 @@ Built-in geological models are procedural analogues, not original benchmark grid
 ## References
 
 Published model and dataset links appear in the application. See [SEG Open Data](https://wiki.seg.org/wiki/Open_data), [SEAM Open Data](https://seg.org/seam/open-data/), and [OpenFWI datasets](https://openfwi-lanl.github.io/docs/data.html). External benchmark datasets retain their own licenses.
+
+### Expanded model library
+
+The original 26 choices are retained. The 24 additions are grouped as follows:
+
+- **Structural geology:** Horst and graben, Thrust and duplex, Angular unconformity, Flower structures.
+- **Depositional environments:** Deltaic clinoforms, Turbidite channels and fans, Carbonate reefs, Mass transport deposits, Thin-bed wedge.
+- **Complex overburden:** Complex salt canopy, Volcanic basalt and intrusions, Shallow gas complex, Complex karst system, Complex near surface.
+- **Regional analogues:** Arabian Gulf, Red Sea, East Mediterranean, West Africa, Caspian Sea, Gulf of Mexico Shelf, Norwegian Sea, Algeria / Sahara, Canadian foothills, Permian Basin.
+
+The new presets are original procedural approximations using stratigraphic interfaces and material contrasts; they are not imported benchmark grids or detailed field reconstructions. Several regional models reuse a structural family with different parameters. Unconformities, salt bodies and other complex geometries are simplified by the ordered-layer representation. Additional user-controlled geological bodies can be superimposed.
+
+General geological context (not numerical model sources): [USGS Energy Resources](https://www.usgs.gov/programs/energy-resources-program), [USGS Coastal and Marine Hazards and Resources](https://www.usgs.gov/programs/coastal-and-marine-hazards-and-resources-program), [USGS Volcano Hazards](https://www.usgs.gov/programs/volcano-hazards-program), and [USGS Water Resources](https://www.usgs.gov/mission-areas/water-resources). Existing benchmark references are retained.
 
 ## License
 
