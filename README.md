@@ -133,6 +133,14 @@ The app's References section also links to the following format specifications a
 - [MDN Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)
 - [MDN File System API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API)
 
+## Enhanced migration smiles
+
+Under **Effects & correction → Secondary events & imaging artifacts → Migration smiles**, use the dedicated compact group to set strength (0–200% of local primary reference), count (1–40), aperture (50–10,000 m), minimum/maximum centre depth (0–100% of the local sediment interval), signed curvature (−300 to +300%), polarity (±1), wavelet frequency scale (0.25–2), and effective curvature velocity error (−50 to +100%). Strength defaults to zero. Migration swings retain their own count and aperture controls.
+
+Seeded centres are placed on survey bins. At each centre, vertical two-way time and effective RMS velocity are calculated from the local material column. The analytic time perturbation is Δt = C [sqrt(t0² + (2r/ve)²) − t0], where C is signed curvature divided by 100, r is horizontal radial distance and ve is centre RMS velocity multiplied by (1 + velocity error/100). Depth is approximated as z0 + Δt Vp/2 using centre interval velocity. A cosine taper goes to zero at the selected aperture. Negative time/depth events are omitted; events beyond the output sampling window are naturally truncated. The selected wavelet is frequency-scaled with a nominal Nyquist safeguard, which does not guarantee strict band-limiting of Ricker or Gaussian derivative wavelets. These are synthetic residual artifacts, not actual migrated wavefields or a calibrated migration-velocity-error inversion. The effective velocity error controls curvature only; it does not modify the earth model.
+
+Smile controls are saved with project/effect settings and disabled in clean reference generation. Older projects inherit smile count and aperture from their former shared artifact settings; their enhanced smile shapes will differ from the legacy algorithm. The new helper passed 13 focused JavaScript checks using a controlled constant-velocity event stub; full browser, worker and scientific validation remain pending.
+
 ## License
 
 MIT — Copyright (c) 2026 Ameur Hamdane. See [LICENSE](LICENSE). The full license is also embedded in the HTML.
