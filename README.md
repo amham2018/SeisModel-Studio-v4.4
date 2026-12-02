@@ -37,7 +37,7 @@ MIT — Copyright (c) 2026 Ameur Hamdane. See `LICENSE`. The full license is als
 
 ### Geological anomalies and earth properties
 
-Choose **Seismic effects only**, **Geological bodies only**, or **Geological bodies + residual effects** in Effects. Feature strengths default to zero; new sessions default to geological bodies. Older project files without a mode retain seismic-only behavior.
+Choose **Seismic effects only**, **Geological bodies only**, or **Geological bodies + residual effects** in the Earth model tab. Feature strengths default to zero; new sessions default to geological bodies. Older project files without a mode retain seismic-only behavior.
 
 - Diffractors: seeded inclusions with radius and relative Vp/density contrasts.
 - Gas: low-velocity, low-density reservoir lenses and optional chimney height.
