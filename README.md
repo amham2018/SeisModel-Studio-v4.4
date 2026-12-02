@@ -34,3 +34,13 @@ Published model and dataset links appear in the application. See [SEG Open Data]
 ## License
 
 MIT — Copyright (c) 2026 Ameur Hamdane. See `LICENSE`. The full license is also embedded in the HTML.
+
+### Geological anomaly effects
+
+- Seeded residual diffraction hyperbolas with strength, count and lateral radius.
+- Gas bright spots, amplitude shadows and time pull-down, with configurable body radius and thickness.
+- Karst collapse and irregular scattering proxies with count, radius and relief.
+- Strong impedance beds with selectable polarity, thickness and lateral extent.
+- Shared relative feature depth and gas/impedance body center controls.
+
+These are seismic-only convolutional approximations, not changes to the exported interval velocity model or full-wave simulations. Gas pull-down applies in time output; depth output retains the underlying reflector depths.
