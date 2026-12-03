@@ -1099,4 +1099,53 @@ body :is(h1,h2,h3,h4,button,input,select,textarea,summary),#workspace h2,#worksp
 #workspace .desktop-dashboard .stat strong,#workspace .desktop-metric strong{font-size:14px!important;line-height:20px}
 #parameterScroll{min-width:0;max-width:100%;padding-right:8px}
 @media(max-width:950px){#workspace button,#workspace input:not([type=range]):not([type=checkbox]):not([type=color]),#workspace select{min-height:36px;height:auto}#workspace>aside .slider-group .effect-slider{grid-template-rows:auto 24px}#workspace>aside .slider-group .effect-slider>input[type=range]{height:24px;min-height:24px}}
-</style></body></html>
+</style>
+<style id="dense-workstation-refinement">
+/* Compact desktop workstation; preserve touch targets and modeling behavior. */
+:root{font-size:12px}
+body{font-size:12px;line-height:1.25}
+.workspace-heading{margin:0 0 5px}
+.workspace-heading h1{font-size:18px;line-height:1.2}
+.workspace-heading p{font-size:11px;line-height:1.3;margin:3px 0 0}
+#workspace h2,#workspace article h2{font-size:14px;line-height:1.25;margin:0 0 5px;padding:0 0 4px}
+#workspace h3{font-size:11px;margin:6px 0 3px}
+#workspace p.note,#workspace p.intro,#workspace #geologicalBodies>.note{font-size:11px;line-height:1.3;margin:3px 0 4px}
+#workspace .group-heading{margin:5px 0 3px;padding-top:4px;font-size:10.5px;line-height:14px}
+#workspace .grid,#workspace #effectsPanel .grid{gap:4px 6px}
+#workspace label,#workspace #geologicalBodies label{font-size:11px;line-height:14px;margin:0 0 2px}
+#workspace article section{padding:6px 8px;margin:0 0 5px}
+#workspace details,#workspace>aside details,#workspace .advanced-display{margin:4px 0;padding:5px!important}
+#workspace details>summary,#workspace details:has(.effect-slider)>summary,#workspace #geologicalBodies>summary{font-size:11px;line-height:16px;min-height:16px}
+#workspace details[open]>summary{margin-bottom:3px}
+#workspace .desktop-dashboard{margin-bottom:5px;padding:2px 0}
+#workspace .desktop-dashboard .stat,#workspace .desktop-metric{padding:3px 6px!important}
+#workspace .desktop-dashboard .stat small,#workspace .desktop-metric small{font-size:10.5px;line-height:14px}
+#workspace .desktop-dashboard .stat strong,#workspace .desktop-metric strong{font-size:13px!important;line-height:18px}
+#workspace .viewer-primary,#workspace .velocity-tools,#workspace .velocity-overlay-tools{gap:4px 6px;margin:3px 0}
+#workspace .zoom-toolbar,#workspace .vp-buttons,#workspace .property-tabs{gap:3px;margin:3px 0!important}
+#workspace>aside .slider-group-title{font-size:11px;line-height:14px;margin-bottom:3px!important}
+#workspace>aside .slider-group .effect-slider>label,#workspace #geologicalBodies .effect-slider>label{font-size:11px;line-height:14px}
+#workspace .run-dock #cpuInfo,#workspace .run-dock #liveInfo,#workspace #status{font-size:11px;line-height:14px}
+#workspace .palette-swatch{flex-basis:64px;width:64px;height:12px}
+@media(min-width:951px){
+.topbar-inner{min-height:40px;padding:5px 16px}
+#workspace{grid-template-columns:minmax(270px,310px) minmax(0,1fr);gap:12px;padding:10px 16px}
+#workspace>aside{padding-right:10px}
+#workspace>article{padding-right:4px}
+#workspace input:not([type=range]):not([type=checkbox]):not([type=color]),#workspace select{font-size:11.5px;line-height:15px;height:25px;min-height:25px;padding:3px 5px}
+#workspace select[multiple]{height:auto;min-height:96px}
+#workspace button,#workspace button[data-ui-role]{font-size:11px;line-height:15px;min-height:25px;padding:3px 6px}
+#workspace .workflow .step-button{font-size:11px;line-height:15px;min-height:25px;padding:4px 6px}
+#workspace .run-dock #run{min-height:28px;padding:4px 6px}
+#workspace>aside .slider-group{padding:3px 0!important}
+#workspace>aside .slider-group .effect-slider{padding:1px 0 2px!important;gap:0 5px}
+#workspace .live-toggle{font-size:11px;line-height:15px;gap:5px;margin:2px 0}
+#parameterScroll{padding-right:5px}
+}
+@media(max-width:950px){
+#workspace button,#workspace button[data-ui-role],#workspace select,#workspace input:not([type=range]):not([type=checkbox]):not([type=color]){min-height:40px;height:auto;font-size:14px}
+#workspace label,#workspace #geologicalBodies label{font-size:12px;line-height:16px}
+#workspace details>summary,#workspace details:has(.effect-slider)>summary,#workspace #geologicalBodies>summary{min-height:32px;line-height:20px;padding-block:6px}
+}
+</style>
+</body></html>
