@@ -17,7 +17,7 @@ Open `index.html` in a modern browser. The application is self-contained; no bui
 - 50 geological presets and custom structural styles; editable properties and reference links.
 - Post-stack idealized seismic images in time or depth; physical survey geometry and rotated XY coordinates.
 - Ricker, Ormsby, Klauder and Gaussian derivative wavelets.
-- Adjustable attenuation, noise, multiples, ghosts, converted-wave and migration-artifact proxies, lateral amplitude imbalance and experimental SRAC/SCAD-style balancing.
+- Adjustable attenuation, noise, multiples, ghosts, converted-wave and migration-artifact proxies, lateral amplitude imbalance and surface-consistent amplitude compensation proxy.
 - Live modeling, configurable CPU Web Workers, seismic and velocity palettes, zoom/pan and inline/crossline/time or depth slices.
 - Seismic, interval velocity, density and impedance SEG-Y, NumPy and Parquet exports; seismic + velocity ZIP, SU, RSF, raw samples, QC/geometry exports and saved projects.
 - Independent material-body editor, external velocity grid import, orthogonal slice cube, seismic attributes, QC plots, batch training-data generation and numerical self-test controls.
@@ -28,7 +28,7 @@ The application is published from `main` at [the live website](https://amham2018
 
 ## Model assumptions and limitations
 
-Built-in geological models are procedural analogues, not original benchmark grids. The convolutional engine does not perform actual wave-equation propagation or numerical migration. Noise, attenuation, and correction algorithms are approximations; SRAC/SCAD-style controls are not verified implementations of proprietary processing tools. The application imposes no fixed total sample memory cap, but browser allocation limits and SEG-Y Rev 1 restrictions apply. ZIP export uses conventional ZIP (not ZIP64); do not rely on combined ZIP for archives near or above 4 GiB. Use individual exports when practical. Large volumes and performance scaling have not been benchmarked. SEG-Y depth sampling is encoded using a millimetre convention; verify the importer and units in your seismic processing system. Time-domain seismic is paired with depth-domain interval velocity.
+Built-in geological models are procedural analogues, not original benchmark grids. The convolutional engine does not perform actual wave-equation propagation or numerical migration. Noise, attenuation, and correction algorithms are approximations; Surface-consistent amplitude compensation estimates smooth spatial log-RMS gains from post-stack traces; it is not a prestack source/receiver decomposition. The application imposes no fixed total sample memory cap, but browser allocation limits and SEG-Y Rev 1 restrictions apply. ZIP export uses conventional ZIP (not ZIP64); do not rely on combined ZIP for archives near or above 4 GiB. Use individual exports when practical. Large volumes and performance scaling have not been benchmarked. SEG-Y depth sampling is encoded using a millimetre convention; verify the importer and units in your seismic processing system. Time-domain seismic is paired with depth-domain interval velocity.
 
 ## References
 
@@ -144,3 +144,7 @@ Smile controls are saved with project/effect settings and disabled in clean refe
 ## License
 
 MIT — Copyright (c) 2026 Ameur Hamdane. See [LICENSE](LICENSE). The full license is also embedded in the HTML.
+
+## Surface-consistent amplitude compensation
+
+The two former SRAC/SCAD controls are replaced by a single **Surface-consistent amplitude compensation (%)** slider (0–100%, step 5%, default 0) under Effects & correction → Amplitude imbalance & compensation. The algorithm estimates per-trace log RMS, excludes zero-energy traces, robustly clips amplitude outliers using median absolute deviation, and smooths the log-RMS field using the existing lateral balancing radius. Correction factors are bounded by the maximum estimated correction in dB and normalized to zero mean log gain over valid traces (unit geometric mean). This is not a guarantee of unchanged arithmetic RMS or preservation of geological amplitude variations. Known synthetic gain removal remains a separate benchmark control. Older project files without the new setting inherit the maximum of the two former correction percentages, not their exact old processing behavior. The post-stack proxy cannot independently estimate source and receiver terms; true surface-consistent decomposition requires prestack redundancy. See Yilmaz, *Seismic Data Analysis* (2001), SEG, for general processing context.
