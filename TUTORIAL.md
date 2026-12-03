@@ -45,7 +45,7 @@ flowchart TD
   I --> J
 ```
 
-On desktop the control column scrolls while the viewers remain accessible in the right-hand workspace. On smaller screens the viewers follow the controls. **Live updates** are enabled by default. For a sequence of many edits, turn them off, enter all values, then press **Regenerate now**. Re-enable live updates when convenient.
+On desktop, the left sidebar contains the Studio logo, all twelve workflow tabs and the selected model controls. The right workspace contains generated-data statistics, the seismic section above the earth model, and laboratory results. On smaller screens the navigation becomes a two-column grid and the viewers follow the controls. **Live updates** are enabled by default. For a sequence of many edits, turn them off, enter all values, then press **Regenerate now**. Re-enable live updates when convenient.
 
 ### First model recipe
 
