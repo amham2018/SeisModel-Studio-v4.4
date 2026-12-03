@@ -161,3 +161,7 @@ The two former SRAC/SCAD controls are replaced by a single **Surface-consistent 
 ## Workstation interface
 
 Compact 13 px base typography, aligned responsive control grids, grouped sliders and semantic button colors: green for primary generation, pale green for add/update, blue for exports, neutral for tools, amber for reset/cancel and pale red for deletion. Keyboard focus indicators and larger mobile controls remain available. The projected 3D orthogonal slice panel was removed at the user's request; standard 3D data generation and slices are unchanged.
+
+## Velocity overlay on seismic
+
+In the seismic viewer, expand **Velocity overlay**, enable **Overlay interval Vp on seismic**, and adjust opacity from 0 to 100% (default 35%). Independent color limits default to 1500–5500 m/s; the overlay follows the earth-model velocity palette. Inline, crossline and horizontal slice navigation and zoom are shared with seismic. Depth-domain overlay samples interval velocity at the seismic depth; time-domain overlay maps each material column using vertical two-way travel time. This is not migration-based registration, and residual seismic shifts are not compensated. Out-of-model samples remain transparent. The overlay is display-only; numerical exports are unchanged. The projected 3D cube viewer remains removed, while 3D modeling and standard slices remain supported. Five focused depth/time lookup assertions passed; browser rendering and performance remain to be tested.
