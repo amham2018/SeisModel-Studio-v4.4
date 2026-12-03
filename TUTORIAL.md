@@ -45,7 +45,7 @@ flowchart TD
   I --> J
 ```
 
-On desktop, the left sidebar contains the Studio logo, all twelve workflow tabs and the selected model controls. The right workspace contains generated-data statistics, the seismic section above the earth model, and laboratory results. On smaller screens the navigation becomes a two-column grid and the viewers follow the controls. **Live updates** are enabled by default. For a sequence of many edits, turn them off, enter all values, then press **Regenerate now**. Re-enable live updates when convenient.
+On desktop, the left sidebar contains the Studio logo, all twelve workflow tabs and the selected model controls. The right workspace contains generated-data statistics, the seismic section above the earth model, and laboratory results. On smaller screens the navigation becomes a two-column grid and the viewers follow the controls. Green buttons run primary calculations; blue buttons export data; pale green buttons add or update items; amber buttons reset or cancel; pale red buttons delete items. **Live updates** are enabled by default. For a sequence of many edits, turn them off, enter all values, then press **Regenerate now**. Re-enable live updates when convenient.
 
 ### First model recipe
 
@@ -200,7 +200,8 @@ Set **Surface-consistent amplitude compensation (%)** to 50, then 100; compare r
 5. In **Seismic viewer**, select inline, crossline or time/depth slice. Use the inline, crossline and vertical position sliders to navigate.
 6. Choose rendering: variable density, interpolated density, wiggle, variable area or combined modes. Adjust gain and palette.
 7. Use scroll/drag or zoom controls; double-click or **Fit / reset** restores the view. Advanced rendering contains trace skip, wiggle width, lobe colors and display polarity.
-8. Expand **3D orthogonal slice viewer** below the main viewers. Choose seismic or velocity, set rotation, opacity and threshold, then **Render synchronized planes**. It is a projected slice viewer, not a true ray-cast volume renderer. Time-domain seismic and velocity depth are not rigorously registered by a common vertical coordinate.
+
+The standalone projected orthogonal cube viewer has been removed. Use the main inline, crossline and horizontal slice controls for 3D volumes.
 
 Display gain, palettes and display polarity do not replace data-domain processing. For meaningful A/B comparison keep the same gain and color limits.
 
