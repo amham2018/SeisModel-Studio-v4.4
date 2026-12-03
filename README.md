@@ -8,6 +8,12 @@ Created by Ameur Hamdane · v4.4 · MIT License
 
 **Current release status:** experimental R&D workbench (December 2026). See [validation history](TEST-RESULTS.md) and [development roadmap](ROADMAP.md).
 
+## Tutorial and documentation
+
+- **[Practical tutorial and user guide](TUTORIAL.md)** — 17 chapters covering every workflow tab, recommended parameters, exercises, exports and troubleshooting.
+- [Advanced attribute methods](ATTRIBUTES.md) — 89 selectable attributes, units and limitations.
+- [Validation history](TEST-RESULTS.md) and [development roadmap](ROADMAP.md).
+
 ## Run
 
 Open `index.html` in a modern browser. The application is self-contained; no build, backend, external JavaScript libraries or numerical dataset downloads are needed for modeling. A browser must support Blob-backed Web Workers for parallel generation. Single-thread mode is available.
@@ -21,6 +27,7 @@ Open `index.html` in a modern browser. The application is self-contained; no bui
 - Live modeling, configurable CPU Web Workers, seismic and velocity palettes, zoom/pan and inline/crossline/time or depth slices.
 - Seismic, interval velocity, density and impedance SEG-Y, NumPy and Parquet exports; seismic + velocity ZIP, SU, RSF, raw samples, QC/geometry exports and saved projects.
 - Independent material-body editor, external velocity grid import, orthogonal slice cube, seismic attributes, QC plots, batch training-data generation and numerical self-test controls.
+- Processing and rock physics laboratories, 4D time-lapse, uncertainty ensembles, interpretation, project snapshots and 89 categorized advanced attributes with RGB spectral decomposition and batch exports. These remain experimental; see [the tutorial](TUTORIAL.md) and [attribute methods](ATTRIBUTES.md).
 
 ## GitHub Pages
 
