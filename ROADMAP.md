@@ -9,7 +9,7 @@ Status: December 2026, experimental v4.4 R&D workbench. The project remains a br
 | Attributes | Envelope, phase, frequency, sweetness, RMS, variance, adjacent-trace similarity, difference | Dip/azimuth, curvature, true multi-trace coherence, spectral decomposition, relative impedance |
 | Spatial effects | Ten analytic effects | Irregular sampling, explicit aliasing and more accurate spatially varying wavelets |
 | External models | NPY and raw float32 Vp, constant density | SEG-Y, Parquet, RSF, CSV/XYZ, independent density grid and import QC |
-| Visualization | Rotatable projected orthogonal slices | Interactive 3D clipping, dual-dataset display and GPU rendering |
+| Visualization | Inline, crossline and horizontal slices (projected orthogonal cube removed) | Interactive 3D clipping, dual-dataset display and GPU rendering |
 | ML | Seeded noisy/clean pairs, Vp/density/impedance and binary body mask | Independent geological randomization, facies/fault/salt/gas/karst labels, robust grouped splits, reproducible batch manifests |
 | Performance | CPU workers, chunked trace generation, timing, direct NPY disk output | WebGPU compute, out-of-core volume modeling, streamed Parquet and ZIP64 |
 | Validation | Historical baseline tests; new self-test controls and syntax check | Automated browser regression, independent scientific and file-format tests |
@@ -31,3 +31,7 @@ Enhanced analytic migration smiles are implemented with independent strength, co
 ## Amplitude compensation refinement
 
 Replaced the two legacy SRAC/SCAD controls with a single surface-consistent post-stack amplitude compensation proxy. Focused gain-estimator checks passed; prestack source/receiver decomposition is outside the current post-stack architecture. Full regression remains pending.
+
+## Interface refinement
+
+The projected orthogonal cube panel was removed by request. The compact workstation design now uses consistent semantic button styling, responsive control grids and keyboard focus states. Full visual browser regression is still pending.
