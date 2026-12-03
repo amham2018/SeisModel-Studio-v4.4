@@ -61,3 +61,7 @@ Do not treat planned tests as completed tests. No scientific fidelity to origina
 ## Enhanced migration smiles — focused JavaScript tests
 
 Implementation commit: `1065ee8aecb7ef625fe6ed17452f772481608546`. All seven inline scripts passed JavaScript syntax compilation. The actual extracted migration-smile helper and RNG were executed with a controlled constant-velocity event-list stub. All 13 assertions passed: centre time/depth/amplitude, positive curvature, negative curvature, zero curvature, depth/time geometry consistency, taper, aperture cutoff, zero-strength bypass, polarity reversal, linear strength scaling, repeatability, finite 3D values and nominal depth-domain frequency cap. These are unit-level helper tests, not end-to-end modeling tests. Pending: browser UI and project round-trip, real worker execution and worker-count equality, layered and imported models, spatial sampling/aliasing, clean/noisy pairing and independent scientific interpretation.
+
+## Surface-consistent amplitude compensation — focused checks
+
+Implementation commit `7148059a98832552d4e14a963263efaca8284056`. All nine inline scripts passed syntax compilation. Eight focused assertions on the extracted gain estimator passed: zero-strength identity, correction direction, zero-mean log gain, dB bounds, half-strength scaling, dead-trace exclusion, finite 3D gains, and flat-field identity. Full browser integration, independent numerical validation, amplitude preservation on complex geology and old project load regression remain pending.
