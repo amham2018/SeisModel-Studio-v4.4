@@ -28,7 +28,7 @@ Open `index.html` in a modern browser. The application is self-contained; no bui
 - Adjustable attenuation, noise, multiples, ghosts, converted-wave and migration-artifact proxies, lateral amplitude imbalance and surface-consistent amplitude compensation proxy.
 - Live modeling, configurable CPU Web Workers, seismic and velocity palettes, zoom/pan and inline/crossline/time or depth slices.
 - Seismic, interval velocity, density and impedance SEG-Y, NumPy and Parquet exports; seismic + velocity ZIP, SU, RSF, raw samples, QC/geometry exports and saved projects.
-- Independent material-body editor, external velocity grid import, orthogonal slice cube, seismic attributes, QC plots, batch training-data generation and numerical self-test controls.
+- Independent material-body editor, external velocity grid import, seismic attributes, QC plots, batch training-data generation and numerical self-test controls.
 - Processing and rock physics laboratories, 4D time-lapse, uncertainty ensembles, interpretation, project snapshots and 89 categorized advanced attributes with RGB spectral decomposition and batch exports. These remain experimental; see [the tutorial](TUTORIAL.md) and [attribute methods](ATTRIBUTES.md).
 
 ## GitHub Pages
@@ -81,7 +81,7 @@ In Export & project, choose seismic, interval velocity, density or acoustic impe
 4. **Effects & correction:** optionally introduce propagation proxies, noise and lateral amplitude distortion. Advanced spatial effects default to zero.
 5. **Generate:** use live updates or Regenerate now, and select the CPU worker count.
 6. **Export & project:** select the desired property and file format.
-7. **R&D tools:** import external Vp, compute attributes/QC, generate paired ML data or run performance checks. Expand the orthogonal slice viewer below the main viewers.
+7. **R&D tools:** import external Vp, compute attributes/QC, generate paired ML data or run performance checks. Use the main inline, crossline and time/depth slice controls.
 
 ## Viewers and independent bodies
 
@@ -89,7 +89,7 @@ Earth properties are Vp in m/s, density in g/cm³ and acoustic impedance in MRay
 
 Under Earth model → Geological body editor, define an ellipsoid or rectangular body with center X/Y/depth, lateral radii, half thickness, Vp, density, rotation and category. X and Y are local survey distances, not absolute map coordinates. Pick a center on the earth canvas or enter coordinates, then Add body or Update selected. Bodies are clipped to the sediment column and later bodies take precedence where they overlap. Category is a descriptive label, not an automatic material preset. Custom bodies are saved in project JSON; imported grids are session-only and override procedural material properties. Polygon drawing and drag/resize handles are not implemented.
 
-The 3D orthogonal slice viewer uses a rotatable canvas projection of three sampled planes, with opacity and seismic threshold controls. It reads current slice positions when rendered. It is not full ray-cast or GPU volume rendering; the velocity depth coordinate is normalized when seismic is in time.
+The standalone projected 3D orthogonal slice viewer has been removed; standard 3D generation and inline, crossline and horizontal slice navigation remain available.
 
 ## Advanced spatial effects
 
@@ -157,3 +157,7 @@ MIT — Copyright (c) 2026 Ameur Hamdane. See [LICENSE](LICENSE). The full licen
 ## Surface-consistent amplitude compensation
 
 The two former SRAC/SCAD controls are replaced by a single **Surface-consistent amplitude compensation (%)** slider (0–100%, step 5%, default 0) under Effects & correction → Amplitude imbalance & compensation. The algorithm estimates per-trace log RMS, excludes zero-energy traces, robustly clips amplitude outliers using median absolute deviation, and smooths the log-RMS field using the existing lateral balancing radius. Correction factors are bounded by the maximum estimated correction in dB and normalized to zero mean log gain over valid traces (unit geometric mean). This is not a guarantee of unchanged arithmetic RMS or preservation of geological amplitude variations. Known synthetic gain removal remains a separate benchmark control. Older project files without the new setting inherit the maximum of the two former correction percentages, not their exact old processing behavior. The post-stack proxy cannot independently estimate source and receiver terms; true surface-consistent decomposition requires prestack redundancy. See Yilmaz, *Seismic Data Analysis* (2001), SEG, for general processing context.
+
+## Workstation interface
+
+Compact 13 px base typography, aligned responsive control grids, grouped sliders and semantic button colors: green for primary generation, pale green for add/update, blue for exports, neutral for tools, amber for reset/cancel and pale red for deletion. Keyboard focus indicators and larger mobile controls remain available. The projected 3D orthogonal slice panel was removed at the user's request; standard 3D data generation and slices are unchanged.
