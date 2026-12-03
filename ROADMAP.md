@@ -27,3 +27,7 @@ Items in the final column are planned, not completed. No delivery dates are prom
 ## Migration artifact refinement
 
 Enhanced analytic migration smiles are implemented with independent strength, count, aperture, depth range, signed curvature, polarity, frequency scale and effective velocity-error controls. Migration swings remain separate. Focused helper tests passed; end-to-end regression, spatial aliasing and physical calibration remain pending. Optional reflector/fault-linked placement is future work.
+
+## Amplitude compensation refinement
+
+Replaced the two legacy SRAC/SCAD controls with a single surface-consistent post-stack amplitude compensation proxy. Focused gain-estimator checks passed; prestack source/receiver decomposition is outside the current post-stack architecture. Full regression remains pending.
