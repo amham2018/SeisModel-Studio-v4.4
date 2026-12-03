@@ -1,5 +1,7 @@
 # SeisModel Studio
 
+<img src="logo.svg" alt="SeisModel Studio logo" width="128">
+
 **[Launch SeisModel Studio v4.4 — Live website](https://amham2018.github.io/SeisModel-Studio-v4.4/)**
 
 Browser-based 2D/3D convolutional synthetic seismic modeling and visualization.
