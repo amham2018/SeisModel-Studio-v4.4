@@ -1442,4 +1442,5 @@ $('view').addEventListener('click',e=>{if(!D||val('display')==='Time slice')retu
 $('physicsTests').onclick=()=>{try{$('physicsResults').textContent=analyticalPhysicsTests().join('\n')+'\nAll checks passed.';}catch(e){$('physicsResults').textContent='FAIL: '+e.message;}};
 $('eventExport').onclick=requireData(async d=>{const kind=val('eventComponent'),c={...d.c,component:kind},n=d.n;if(n*c.ns*4>128*1048576)throw Error('Isolated component export limited to 128 MiB; reduce survey.');const arr=new Float32Array(n*c.ns);for(let i=0;i<n;i+=16){arr.set(traceBlock(c,i,Math.min(n,i+16)),i*c.ns);await new Promise(r=>setTimeout(r,0));}await exportTraceChunks({c,n,arr,attribute:'isolated '+kind},false,'seismic','isolated-'+kind.replace(/ /g,'-')+'.sgy');});
 })();
-</script></body></html>
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dfce850705de467d90ef0e1e2af62807"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
