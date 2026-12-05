@@ -29,12 +29,22 @@ try{
  await generate();
  // Save, malformed load, valid legacy-style reload.
  const saved=await page.evaluate(()=>JSON.stringify({...D.c,importGrid:undefined}));
- const load=async text=>{await page.locator('#file').setInputFiles({name:'project.json',mimeType:'application/json',buffer:Buffer.from(text)});};
- await load('{"layers":[]}');await page.waitForFunction(()=>document.getElementById('status').textContent.includes('Project load error'));
+ const load=async (text,ok)=>{
+   await page.evaluate(()=>{window.__projectLoadResult=null;document.addEventListener('seismodel-project-load',e=>{window.__projectLoadResult=e.detail},{once:true});});
+   await page.locator('#file').setInputFiles({name:'project.json',mimeType:'application/json',buffer:Buffer.from(text)});
+   await page.waitForFunction(()=>window.__projectLoadResult!==null);
+   const result=await page.evaluate(()=>({result:window.__projectLoadResult,status:document.getElementById('status').textContent}));
+   assert.equal(result.result.ok,ok,JSON.stringify(result));
+   console.log('Project load:',JSON.stringify(result));
+ };
+ await load('{"layers":[]}',false);
  assert.deepEqual(await page.evaluate(()=>Array.from(D.arr)),baseline.arr);
- await load(saved);await page.waitForFunction(()=>document.getElementById('status').textContent.includes('Project loaded'));await generate();
+ await load(saved,true);
+ assert(await page.evaluate(()=>liveDirty&&!D));
+ await generate();
  assert.deepEqual(await page.evaluate(()=>Array.from(D.arr)),baseline.arr);
- const legacy=JSON.parse(saved);delete legacy.elasticMode;delete legacy.convertedInterfaces;await load(JSON.stringify(legacy));await page.waitForFunction(()=>document.getElementById('status').textContent.includes('Project loaded'));await generate();
+ const legacy=JSON.parse(saved);delete legacy.elasticMode;delete legacy.convertedInterfaces;await load(JSON.stringify(legacy),true);await generate();
+ assert.deepEqual(await page.evaluate(()=>Array.from(D.arr)),baseline.arr);
  // Export actual application writer bytes, independently read by Python.
  await mkdir('test-output',{recursive:true});
  const fixtures=await page.evaluate(()=>{const bytes=parts=>new Blob(parts).arrayBuffer().then(b=>Array.from(new Uint8Array(b)));return Promise.all([bytes(numpyParts(D)),bytes(parquetParts(D,'seismic')),bytes([traceFile(D,false,'seismic',true)])]);});
@@ -45,4 +55,4 @@ try{
  await writeFile('test-output/benchmark.json',JSON.stringify(benchmark,null,2));console.log(benchmark);
  assert.deepEqual(errors,[]);
  console.log('Browser regression passed');
-}finally{await browser.close();await new Promise(r=>server.close(r));}
+}catch(err){await mkdir('test-output',{recursive:true});const diagnostics=await page.evaluate(()=>({status:document.getElementById('status')?.textContent,liveDirty:typeof liveDirty==='undefined'?null:liveDirty,busy:typeof busy==='undefined'?null:busy,projectLoad:window.__projectLoadResult})).catch(e=>({error:e.message}));await writeFile('test-output/browser-failure.json',JSON.stringify({error:err.stack,diagnostics,pageErrors:errors},null,2));console.error(diagnostics,errors);await page.screenshot({path:'test-output/browser-failure.png',fullPage:true}).catch(()=>{});throw err;}finally{await browser.close();await new Promise(r=>server.close(r));}
