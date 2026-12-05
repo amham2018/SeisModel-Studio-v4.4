@@ -21,3 +21,6 @@ Observed [run #10](https://github.com/amham2018/SeisModel-Studio-v4.4/actions/ru
 
 ## Release gates
 Confirm all expanded CI checks, test actual hardware GPU and larger memory/disk workflows, independently validate additional scientific reference cases, and complete review before release candidate/merge. The standalone interface and controls are retained; no production deployment performed. The baseline tag is created by a separate narrowly triggered workflow with contents-write permission, not by the read-only regression workflow.
+
+## Confirmed Phase 4 acceptance results
+[Run #11](https://github.com/amham2018/SeisModel-Studio-v4.4/actions/runs/47543048310) passed the reproducible build, all Node suites, browser regression, 400-trace/264400-sample depth case, and independent readers in both domains. CPU smoke benchmark 3.6 ms; convolution 2.6 ms, CPU or hybrid fallback. Hardware GPU, multi-GiB stress, and independent full-wave benchmarking remain future work. Release uses the validated incremental source-fragment architecture rather than an untested full rewrite.
