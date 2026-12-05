@@ -11,7 +11,7 @@ const page=await browser.newPage({acceptDownloads:true});
 const errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 await page.route('**/static.cloudflareinsights.com/**',r=>r.abort());
-const idle=()=>page.waitForFunction(()=>!busy&&!!D&&!liveDirty,{},{timeout:120000});
+const idle=()=>page.waitForFunction(()=>!busy&&!!D&&!liveDirty,undefined,{timeout:120000});
 const generate=async()=>{await page.evaluate(()=>{document.getElementById('run').click()});await idle();};
 try{
  await page.goto('http://127.0.0.1:'+server.address().port);
@@ -20,7 +20,7 @@ try{
  await generate();
  const baseline=await page.evaluate(()=>({c:D.c,arr:Array.from(D.arr)}));
  assert.equal(baseline.arr.length,9*256);assert(baseline.arr.every(Number.isFinite));
- await page.evaluate(()=>{document.getElementById('cpuThreads').value='2'});await generate();
+ await page.evaluate(()=>{document.getElementById('cpuThreads').value='all'});await generate();
  assert.deepEqual(await page.evaluate(()=>Array.from(D.arr)),baseline.arr);
  // Actual cancellation handler and recovery. Start and cancel in the same event turn.
  await page.evaluate(()=>{document.getElementById('run').click();document.getElementById('studioCancelModel').click();});
