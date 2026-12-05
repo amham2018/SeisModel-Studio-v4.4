@@ -1,0 +1,11 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const line=html.split('\n').find(s=>s.startsWith('function studioAllocationBudget('));
+const budget=new Function(line+';return studioAllocationBudget')();
+assert.equal(budget(40,60,100).allowed,true);
+assert.equal(budget(40,61,100).allowed,false);
+assert.throws(()=>budget(0,-1,100));
+assert.throws(()=>budget(0,Infinity,100));
+assert.throws(()=>budget(Number.MAX_SAFE_INTEGER,1,100));
+console.log('Five memory budget checks passed');
