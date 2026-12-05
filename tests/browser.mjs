@@ -53,6 +53,17 @@ try{
  const benchmark=await page.evaluate(async()=>{const c=D.c,n=Math.min(D.n,32),t=performance.now();traceBlock(c,0,n);const cpuMs=performance.now()-t;const start=performance.now();const gpu=await studioGPUConvolve(new Float32Array([1,2,3]),new Float32Array([2,-1]));return {traces:n,cpuMs,gpuMs:performance.now()-start,backend:gpu.backend,result:Array.from(gpu.data)};});
  assert(benchmark.result.every((v,i)=>Math.abs(v-[2,3,4,-3][i])<1e-5));
  await writeFile('test-output/benchmark.json',JSON.stringify(benchmark,null,2));console.log(benchmark);
+ // Depth-domain and multi-row-group fixture; bounded moderate-size stress case.
+ await page.evaluate(()=>{const set=(k,v)=>document.getElementById(k).value=v;set('dim','3D');set('lx',760);set('ly',950);set('dx',40);set('dy',50);set('domain','Depth');set('dz',5);set('cpuThreads','all');});
+ await generate();
+ const depth=await page.evaluate(()=>({c:D.c,arr:Array.from(D.arr)}));
+ assert.equal(depth.c.domain,'Depth');assert.equal(depth.c.nx*depth.c.ny,400);assert(depth.arr.length>65536);assert(depth.arr.every(Number.isFinite));
+ const depthFiles=await page.evaluate(()=>{const bytes=parts=>new Blob(parts).arrayBuffer().then(b=>Array.from(new Uint8Array(b)));return Promise.all([bytes(numpyParts(D)),bytes(parquetParts(D,'seismic')),bytes([traceFile(D,false,'seismic',true)])]);});
+ for(const [i,name] of ['depth.npy','depth.parquet','depth.sgy'].entries())await writeFile('test-output/'+name,Buffer.from(depthFiles[i]));
+ await writeFile('test-output/depth-expected.json',JSON.stringify(depth));
+ const budgetChecks=await page.evaluate(()=>{const gib=1073741824;return {reject:!studioVolumeBudget({nx:1000,ny:1000,nout:1,domain:'Time',ns:2000},2*gib,0,true).allowed,accept:studioVolumeBudget(D.c,2*gib,0,true).allowed};});
+ assert.deepEqual(budgetChecks,{reject:true,accept:true});
+ console.log('Depth and bounded stress fixture:',depth.arr.length,'samples');
  assert.deepEqual(errors,[]);
  console.log('Browser regression passed');
 }catch(err){await mkdir('test-output',{recursive:true});const diagnostics=await page.evaluate(()=>({status:document.getElementById('status')?.textContent,liveDirty:typeof liveDirty==='undefined'?null:liveDirty,busy:typeof busy==='undefined'?null:busy,projectLoad:window.__projectLoadResult})).catch(e=>({error:e.message}));await writeFile('test-output/browser-failure.json',JSON.stringify({error:err.stack,diagnostics,pageErrors:errors},null,2));console.error(diagnostics,errors);await page.screenshot({path:'test-output/browser-failure.png',fullPage:true}).catch(()=>{});throw err;}finally{await browser.close();await new Promise(r=>server.close(r));}
