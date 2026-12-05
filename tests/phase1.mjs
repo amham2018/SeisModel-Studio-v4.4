@@ -19,5 +19,5 @@ assert(Math.abs(ctx.psVerticalTime(1.4,300,1)-1.7)<1e-12);
 assert(html.includes('earthColumn(c,x,y).bounds[k].toFixed(3)'));
 assert(html.includes('await lateralProcess(c,noisy'));
 assert(html.includes("split:'train',splitPolicy:"));
-assert(html.indexOf('waveValidate(c);researchBodies=nextBodies')>=0);
+assert(html.indexOf('waveValidate(c);if(busy||labJobActive')>=0 && html.includes('researchBodies=previous.bodies'));
 console.log('Phase 1 focused checks passed; browser integration not covered.');
