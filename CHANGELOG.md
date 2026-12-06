@@ -1,10 +1,15 @@
 # Changelog
 
+## v4.6.3 — Compact prestack results and gather controls
+- Toolbar trace count and gather count (1–16 adjacent inline columns), explicit regenerate button, gather selector and total trace summary. Bounded aggregate event and memory budgets; export and AVA fit remain scoped to selected gather.
+- Event reference table collapsed by default, expandable on demand with bounded scrolling. Selected trace and CSV/NPY exports retained.
+- Browser regression checks collapsed and expanded states.
+
 ## v4.6.2 — Prestack display and controls
 - Adapted gather visualization patterns from the user-provided OBN PZ Explorer: color, grayscale, positive/negative wiggle fill, gain, weak-arrival display compression, independent time/horizontal zoom, pan, selected trace and event reference.
 - Paired number/range inputs, axis-specific units, computed trace spacing and record duration.
 - Existing dry-column elastic PP/PS physics unchanged; no OBN marine physics imported. Display transforms do not modify the raw gather or exports.
-- Browser tests exercise display modes, trace selection and view reset. Release pending CI.
+- Browser tests exercise display modes, trace selection and view reset. Release validated in CI #22–24.
 
 ## v4.6.1 — Prestack usability correction
 Dedicated workspace, main results plot, visible errors and dry reference mode (merge 4ef8be4, CI #19). Production label remained v4.6 at that time.
