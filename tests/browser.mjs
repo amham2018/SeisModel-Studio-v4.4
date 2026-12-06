@@ -65,6 +65,18 @@ try{
  assert.deepEqual(budgetChecks,{reject:true,accept:true});
  console.log('Depth and bounded stress fixture:',depth.arr.length,'samples');
  // New isolated prestack panel and fluid substitution integration.
+ await page.locator('[data-step="13"]').click();
+ assert(await page.locator('#step13').isVisible());
+ await page.evaluate(()=>{document.getElementById('water').value='300';document.getElementById('geoMode').value='body';document.getElementById('pre46Model').value='reference';});
+ await page.locator('#pre46Run').click();
+ assert.match(await page.locator('#pre46Status').textContent(),/^PP angle gather/);
+ assert(await page.locator('#pre46Results').isVisible());
+ assert(await page.evaluate(()=>{const c=document.getElementById('pre46Canvas'),a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return a.some((v,i)=>i%4!==3&&v<240)}));
+ await page.evaluate(()=>document.getElementById('pre46Model').value='current');
+ await page.locator('#pre46Run').click();
+ assert.match(await page.locator('#pre46Status').textContent(),/^Error: Prestack requires/);
+ assert(await page.locator('#pre46Status').isVisible());
+ assert(!(await page.locator('#pre46Results').isVisible()));
  await page.evaluate(()=>{document.getElementById('water').value='0';document.getElementById('geoMode').value='seismic';document.getElementById('lx').value='80';document.getElementById('ly').value='100';});
  await generate();
  await page.evaluate(()=>document.getElementById('pre46Run').click());
