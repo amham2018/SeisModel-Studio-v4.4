@@ -75,6 +75,17 @@ try{
  // Display-only transformations, trace selection and view reset.
  const signature=()=>page.evaluate(()=>{const c=document.getElementById('pre46Canvas');return Array.from(c.getContext('2d').getImageData(100,60,300,300).data).reduce((a,v,i)=>(a+v*(i%997+1))%2147483647,0);});
  const initialPlot=await signature();
+ await page.locator('#pre46ToolbarTraces').fill('31');
+ await page.locator('#pre46GatherCount').fill('3');
+ await page.locator('#pre46ApplySampling').click();
+ assert.match(await page.locator('#pre46ResultSummary').textContent(),/31 traces per gather · 3 gathers · 93 total traces/);
+ assert.equal(await page.locator('#pre46GatherSelect option').count(),3);
+ await page.locator('#pre46GatherSelect').selectOption('2');
+ assert.match(await page.locator('#pre46ResultSummary').textContent(),/viewing 3 \/ 3/);
+ await page.locator('#pre46ToolbarTraces').fill('21');
+ await page.locator('#pre46GatherCount').fill('1');
+ await page.locator('#pre46ApplySampling').click();
+ assert.match(await page.locator('#pre46ResultSummary').textContent(),/21 traces per gather · 1 gathers/);
  await page.locator('#pre46Display').selectOption('gray');assert.notEqual(await signature(),initialPlot);
  await page.locator('#pre46Display').selectOption('wiggle');assert(await page.locator('#pre46Results').isVisible());
  await page.locator('#pre46Display').selectOption('wiggleNeg');

@@ -1,6 +1,7 @@
 # Changelog
 
-## v4.6.3 — Compact prestack results
+## v4.6.3 — Compact prestack results and gather controls
+- Toolbar trace count and gather count (1–16 adjacent inline columns), explicit regenerate button, gather selector and total trace summary. Bounded aggregate event and memory budgets; export and AVA fit remain scoped to selected gather.
 - Event reference table collapsed by default, expandable on demand with bounded scrolling. Selected trace and CSV/NPY exports retained.
 - Browser regression checks collapsed and expanded states.
 
