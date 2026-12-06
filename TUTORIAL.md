@@ -1,7 +1,7 @@
 # SeisModel Studio v4.4 — Practical tutorial and user guide
 
 **Created by Ameur Hamdane** · MIT License · December 2026  
-[Launch SeisModel Studio](https://amham2018.github.io/SeisModel-Studio-v4.4/) | [README](README.md) | [Attribute methods](ATTRIBUTES.md) | [Validation history](TEST-RESULTS.md) | [Roadmap](ROADMAP.md)
+[Launch SeisModel Studio](https://amham2018.github.io/SeisModel-Studio/) | [README](README.md) | [Attribute methods](ATTRIBUTES.md) | [Validation history](TEST-RESULTS.md) | [Roadmap](ROADMAP.md)
 
 This guide follows the 12 workflow tabs in application source revision `dc04696be67fad35236b70cee4c857b51bd8032d`. The exercises are suggested configurations derived from the source, not a record of completed browser tests. The application is an experimental, idealized post-stack/post-migration convolutional modeler, not a wave-equation solver or a reproduction of proprietary processing software.
 

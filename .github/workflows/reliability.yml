@@ -1,7 +1,7 @@
 name: SeisModel reliability
 on:
   push:
-    branches: ['dev/v4.5-phase1', 'dev/v4.5-phase4']
+    branches: [main, 'dev/v4.5-phase1', 'dev/v4.5-phase4']
   pull_request:
     branches: [main]
   workflow_dispatch:

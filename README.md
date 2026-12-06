@@ -2,7 +2,7 @@
 
 <img src="logo.svg" alt="SeisModel Studio logo" width="128">
 
-**[Launch SeisModel Studio v4.5 — Live website](https://amham2018.github.io/SeisModel-Studio-v4.4/)**
+**[Launch SeisModel Studio v4.5 — Live website](https://amham2018.github.io/SeisModel-Studio/)**
 
 Browser-based 2D/3D convolutional synthetic seismic modeling and visualization.
 
@@ -37,7 +37,7 @@ Open `index.html` in a modern browser. The application is self-contained; no bui
 
 ## GitHub Pages
 
-The application is published from `main` at [the live website](https://amham2018.github.io/SeisModel-Studio-v4.4/). Updates automatically trigger GitHub Pages deployment. The `.nojekyll` file bypasses Jekyll processing.
+The application is published from `main` at [the live website](https://amham2018.github.io/SeisModel-Studio/). Updates automatically trigger GitHub Pages deployment. The `.nojekyll` file bypasses Jekyll processing.
 
 ## Model assumptions and limitations
 
