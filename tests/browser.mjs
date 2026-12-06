@@ -65,7 +65,7 @@ try{
  assert.deepEqual(budgetChecks,{reject:true,accept:true});
  console.log('Depth and bounded stress fixture:',depth.arr.length,'samples');
  // New isolated prestack panel and fluid substitution integration.
- await page.evaluate(()=>{document.getElementById('acq').value='Land';document.getElementById('water').value='0';document.getElementById('geoMode').value='seismic';});
+ await page.evaluate(()=>{document.getElementById('water').value='0';document.getElementById('geoMode').value='seismic';document.getElementById('lx').value='80';document.getElementById('ly').value='100';});
  await generate();
  await page.evaluate(()=>document.getElementById('pre46Run').click());
  assert.match(await page.locator('#pre46Status').textContent(),/^PP angle gather/);
