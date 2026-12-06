@@ -72,6 +72,18 @@ try{
  assert.match(await page.locator('#pre46Status').textContent(),/^PP angle gather/);
  assert(await page.locator('#pre46Results').isVisible());
  assert(await page.evaluate(()=>{const c=document.getElementById('pre46Canvas'),a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return a.some((v,i)=>i%4!==3&&v<240)}));
+ // Display-only transformations, trace selection and view reset.
+ const signature=()=>page.evaluate(()=>{const c=document.getElementById('pre46Canvas');return Array.from(c.getContext('2d').getImageData(100,60,300,300).data).reduce((a,v,i)=>(a+v*(i%997+1))%2147483647,0);});
+ const initialPlot=await signature();
+ await page.locator('#pre46Display').selectOption('gray');assert.notEqual(await signature(),initialPlot);
+ await page.locator('#pre46Display').selectOption('wiggle');assert(await page.locator('#pre46Results').isVisible());
+ await page.locator('#pre46Display').selectOption('wiggleNeg');
+ await page.evaluate(()=>{const e=document.getElementById('pre46Pick');e.value=5;e.dispatchEvent(new Event('input'));});
+ assert.match(await page.locator('#pre46Selected').textContent(),/Trace 6/);
+ assert(await page.locator('#pre46EventRows tr').count()>0);
+ await page.evaluate(()=>{const e=document.getElementById('pre46ZoomT');e.value=2;e.dispatchEvent(new Event('input'));});
+ assert.match(await page.locator('#pre46DisplayInfo').textContent(),/time 2.00/);
+ await page.locator('#pre46ResetView').click();assert.equal(await page.locator('#pre46ZoomT').inputValue(),'1');
  await page.evaluate(()=>document.getElementById('pre46Model').value='current');
  await page.locator('#pre46Run').click();
  assert.match(await page.locator('#pre46Status').textContent(),/^Error: Prestack requires/);

@@ -1,0 +1,13 @@
+# Changelog
+
+## v4.6.2 — Prestack display and controls
+- Adapted gather visualization patterns from the user-provided OBN PZ Explorer: color, grayscale, positive/negative wiggle fill, gain, weak-arrival display compression, independent time/horizontal zoom, pan, selected trace and event reference.
+- Paired number/range inputs, axis-specific units, computed trace spacing and record duration.
+- Existing dry-column elastic PP/PS physics unchanged; no OBN marine physics imported. Display transforms do not modify the raw gather or exports.
+- Browser tests exercise display modes, trace selection and view reset. Release pending CI.
+
+## v4.6.1 — Prestack usability correction
+Dedicated workspace, main results plot, visible errors and dry reference mode (merge 4ef8be4, CI #19). Production label remained v4.6 at that time.
+
+## v4.6.0 — Advanced scientific modeling
+Prestack angle/offset PP/PS, AVA fit and mixed-saturation fluid substitution (merge 3535692, CI #16).
