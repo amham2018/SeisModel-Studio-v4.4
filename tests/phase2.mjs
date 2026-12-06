@@ -1,0 +1,37 @@
+import {readFileSync} from 'node:fs';
+function phase2Run(html){
+const lines=html.split('\n');
+const line=n=>{const v=lines.find(x=>x.startsWith('function '+n+'('));if(!v)throw Error('Missing '+n);return v;};
+const block=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);if(i<0||j<=i)throw Error('Missing block '+a);return html.slice(i,j);};
+const code=[block('function elasticSolve(', 'function synth('),block('function sinc(', 'function updateWave('),block('function labFFT(', '/* Experimental bounded WebGPU'),line('labFFTSize'),block('function saAnalytic(', 'function labGassmann('),line('labGassmann'),line('labPercentile'),lines.find(x=>x.startsWith('const saGroups='))].join('\n');
+const api=new Function(code+'\nreturn {analyticalPhysicsTests,elasticCoefficients,psIntervalTime,psVerticalTime,waveValue,waveValidate,labGassmann,saComputeTrace,saGroups};')();
+const passed=[];const near=(name,a,b,t=1e-9)=>{if(!Number.isFinite(a)||Math.abs(a-b)>t)throw Error(name+': '+a+' != '+b);passed.push(name);};
+const rejects=(name,f)=>{let ok=false;try{f()}catch{ok=true}near(name,+ok,1);};
+for(const name of api.analyticalPhysicsTests())passed.push(name);
+near('Critical angle returns unsupported',+(api.elasticCoefficients(2000,1000,2,4000,2000,2.4,40)===null),1);
+const grid={vpvs:2,importGrid:{nx:1,ny:1,nz:4,dz:100,values:[2000,3000,3000,4000]}};
+const shear=api.psIntervalTime(grid,{x:0,y:0},0,300,0),pp=2*(100/2000+200/3000);
+near('Multilayer PS',api.psVerticalTime(pp,0,shear),.35);
+near('Multilayer OBN PS',api.psVerticalTime(pp+.4,300,shear),.55);
+const wave={wave:'Ricker',freq:25,domain:'Time',dt:2,layers:[[100,2500,2.2]]};
+near('Ricker peak',api.waveValue(wave,0),1);
+near('Ricker zero',api.waveValue(wave,1/(Math.sqrt(2)*Math.PI*25)),0);
+near('Ricker symmetry',api.waveValue(wave,.01),api.waveValue(wave,-.01));
+const ormsby={...wave,wave:'Ormsby',f1:5,f2:10,f3:40,f4:60};near('Ormsby normalization',api.waveValue(ormsby,0),1);
+const klauder={...wave,wave:'Klauder',sweepLow:10,sweepHigh:60,sweepDuration:1};near('Klauder normalization',api.waveValue(klauder,0),1);near('Klauder support',api.waveValue(klauder,1.1),0);
+near('Gaussian derivative antisymmetry',api.waveValue({...wave,wave:'Gaussian derivative'},.01),-api.waveValue({...wave,wave:'Gaussian derivative'},-.01));
+api.waveValidate(wave);passed.push('Valid sampling');rejects('Nyquist rejection',()=>api.waveValidate({...wave,dt:20}));rejects('Invalid Ormsby order',()=>api.waveValidate({...ormsby,f2:2}));
+const kd=10,km=37,phi=.2,k1=2.2,k2=.1,r1=1,r2=.2,rho=2.3,mu=8;
+const bulk=kf=>kd+(1-kd/km)**2/(phi/kf+(1-phi)/km-kd/km**2);
+const p={vp:Math.sqrt((bulk(k1)+4*mu/3)/rho),vs:Math.sqrt(mu/rho),rho,phi,km,k1,k2,r1,r2,sat:0};
+let g=api.labGassmann(p);near('Gassmann identity Vp',g.vp,p.vp);near('Gassmann dry modulus',g.kdry,kd);
+g=api.labGassmann({...p,sat:1});near('Gassmann gas bulk',g.bulk,bulk(k2));near('Gassmann gas density',g.rho,rho+phi*(r2-r1));near('Gassmann shear invariant',g.mu,mu);rejects('Invalid porosity',()=>api.labGassmann({...p,phi:0}));
+const ns=64,c={nx:3,ny:3,ns,dx:10,dy:10,dt:4,domain:'Time'},arr=Float32Array.from({length:9*ns},(_,i)=>Math.sin(2*Math.PI*(i%ns)/16)),d={c,arr},o={w:8,lat:1,lag:3,freq:15.625,threshold:50};
+const kinds=api.saGroups.flatMap(g=>g.items.map(a=>a.id));near('Catalog count',kinds.length,89);
+for(const kind of kinds){const out=new Float32Array(arr.length);for(let y=0;y<3;y++)for(let x=0;x<3;x++)api.saComputeTrace(d,x,y,kind,o,out);near('Finite '+kind,+out.every(Number.isFinite),1);}
+const val=(kind,a=arr)=>{const out=new Float32Array(a.length);api.saComputeTrace({...d,arr:a},1,1,kind,o,out);return out[4*ns+32];};
+const flat=new Float32Array(arr.length).fill(2);near('Constant RMS',val('rms',flat),2);near('Constant mean',val('mean',flat),2);near('Constant variance',val('variance',flat),0);near('Identical semblance',val('coherence'),1,1e-6);near('Identical dip',val('dip'),0);near('Zero amplitude derivative',val('vertical',flat),0);
+return passed;
+}
+const passed=phase2Run(readFileSync(new URL('../index.html',import.meta.url),'utf8'));
+console.log(passed.join('\n'));console.log(passed.length+' checks passed');

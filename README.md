@@ -2,19 +2,23 @@
 
 <img src="logo.svg" alt="SeisModel Studio logo" width="128">
 
-**[Launch SeisModel Studio v4.4 — Live website](https://amham2018.github.io/SeisModel-Studio-v4.4/)**
+**[Launch SeisModel Studio v4.5 — Live website](https://amham2018.github.io/SeisModel-Studio-v4.4/)**
 
 Browser-based 2D/3D convolutional synthetic seismic modeling and visualization.
 
-Created by Ameur Hamdane · v4.4 · MIT License
+Created by Ameur Hamdane · v4.5 · MIT License
 
-**Current release status:** experimental R&D workbench (December 2026). See [validation history](TEST-RESULTS.md) and [development roadmap](ROADMAP.md).
+**Current release:** v4.5, experimental R&D workbench (December 2026). See [validation history](TEST-RESULTS.md) and [development roadmap](ROADMAP.md).
 
 ## Tutorial and documentation
 
 - **[Practical tutorial and user guide](TUTORIAL.md)** — 17 chapters covering every workflow tab, recommended parameters, exercises, exports and troubleshooting.
 - [Advanced attribute methods](ATTRIBUTES.md) — 89 selectable attributes, units and limitations.
 - [Validation history](TEST-RESULTS.md) and [development roadmap](ROADMAP.md).
+
+## Developer build and validation
+
+Edit the ordered source fragments under `src/`, then run `node scripts/build.mjs` (Node 22). CI verifies byte equality using `node scripts/build.mjs --check`. See [architecture and release gates](PHASE4-ARCHITECTURE.md), [release notes](RELEASE-v4.5.md), and [CI results](CI-RESULTS.md).
 
 ## Run
 
@@ -37,7 +41,7 @@ The application is published from `main` at [the live website](https://amham2018
 
 ## Model assumptions and limitations
 
-Built-in geological models are procedural analogues, not original benchmark grids. The convolutional engine does not perform actual wave-equation propagation or numerical migration. Noise, attenuation, and correction algorithms are approximations; Surface-consistent amplitude compensation estimates smooth spatial log-RMS gains from post-stack traces; it is not a prestack source/receiver decomposition. The application imposes no fixed total sample memory cap, but browser allocation limits and SEG-Y Rev 1 restrictions apply. ZIP export uses conventional ZIP (not ZIP64); do not rely on combined ZIP for archives near or above 4 GiB. Use individual exports when practical. Large volumes and performance scaling have not been benchmarked. SEG-Y depth sampling is encoded using a millimetre convention; verify the importer and units in your seismic processing system. Time-domain seismic is paired with depth-domain interval velocity.
+Built-in geological models are procedural analogues, not original benchmark grids. The convolutional engine does not perform actual wave-equation propagation or numerical migration. Noise, attenuation, and correction algorithms are approximations; Surface-consistent amplitude compensation estimates smooth spatial log-RMS gains from post-stack traces; it is not a prestack source/receiver decomposition. The application uses a selectable estimated memory budget, with browser allocation limits and SEG-Y Rev 1 restrictions also applying. ZIP export uses conventional ZIP (not ZIP64); do not rely on combined ZIP for archives near or above 4 GiB. Use individual exports when practical. A bounded 400-trace depth fixture and oversized-allocation rejection are tested; multi-GiB performance scaling remains unverified. SEG-Y depth sampling is encoded using a millimetre convention; verify the importer and units in your seismic processing system. Time-domain seismic is paired with depth-domain interval velocity.
 
 ## References
 
