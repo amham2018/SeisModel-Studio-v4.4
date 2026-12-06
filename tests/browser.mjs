@@ -64,6 +64,17 @@ try{
  const budgetChecks=await page.evaluate(()=>{const gib=1073741824;return {reject:!studioVolumeBudget({nx:1000,ny:1000,nout:1,domain:'Time',ns:2000},2*gib,0,true).allowed,accept:studioVolumeBudget(D.c,2*gib,0,true).allowed};});
  assert.deepEqual(budgetChecks,{reject:true,accept:true});
  console.log('Depth and bounded stress fixture:',depth.arr.length,'samples');
+ // New isolated prestack panel and fluid substitution integration.
+ await page.evaluate(()=>{document.getElementById('acq').value='Land';document.getElementById('water').value='0';document.getElementById('geoMode').value='seismic';});
+ await generate();
+ await page.evaluate(()=>document.getElementById('pre46Run').click());
+ assert.match(await page.locator('#pre46Status').textContent(),/^PP angle gather/);
+ await page.evaluate(()=>document.getElementById('pre46Fit').click());
+ assert.match(await page.locator('#pre46Status').textContent(),/^PP AVA fit/);
+ await page.evaluate(()=>{document.getElementById('pre46Mode').value='PS';document.getElementById('pre46Axis').value='offset';document.getElementById('pre46Max').value='400';document.getElementById('pre46Run').click();});
+ assert.match(await page.locator('#pre46Status').textContent(),/^PS offset gather/);
+ await page.evaluate(()=>document.getElementById('pre46FluidRun').click());
+ assert.match(await page.locator('#pre46FluidStatus').textContent(),/^Vp /);
  assert.deepEqual(errors,[]);
  console.log('Browser regression passed');
 }catch(err){await mkdir('test-output',{recursive:true});const diagnostics=await page.evaluate(()=>({status:document.getElementById('status')?.textContent,liveDirty:typeof liveDirty==='undefined'?null:liveDirty,busy:typeof busy==='undefined'?null:busy,projectLoad:window.__projectLoadResult})).catch(e=>({error:e.message}));await writeFile('test-output/browser-failure.json',JSON.stringify({error:err.stack,diagnostics,pageErrors:errors},null,2));console.error(diagnostics,errors);await page.screenshot({path:'test-output/browser-failure.png',fullPage:true}).catch(()=>{});throw err;}finally{await browser.close();await new Promise(r=>server.close(r));}
