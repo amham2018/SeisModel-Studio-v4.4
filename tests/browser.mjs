@@ -115,6 +115,10 @@ try{
  assert.match(await page.locator('#pre46Status').textContent(),/^PS offset gather/);
  await page.evaluate(()=>document.getElementById('pre46FluidRun').click());
  assert.match(await page.locator('#pre46FluidStatus').textContent(),/^Vp /);
+ await page.locator('[data-step="14"]').click();
+ await page.evaluate(()=>{document.getElementById('sg47_nx').value=51;document.getElementById('sg47_nz').value=101;});
+ await page.locator('#sg47Run').click();assert.match(await page.locator('#sg47Status').textContent(),/^Complete/);assert(await page.locator('#sg47Results').isVisible());
+ const readout=await page.locator('#sg47Readout').textContent();await page.locator('#sg47Geo').click({position:{x:100,y:80}});assert.notEqual(await page.locator('#sg47Readout').textContent(),readout);
  assert.deepEqual(errors,[]);
  console.log('Browser regression passed');
 }catch(err){await mkdir('test-output',{recursive:true});const diagnostics=await page.evaluate(()=>({status:document.getElementById('status')?.textContent,liveDirty:typeof liveDirty==='undefined'?null:liveDirty,busy:typeof busy==='undefined'?null:busy,projectLoad:window.__projectLoadResult})).catch(e=>({error:e.message}));await writeFile('test-output/browser-failure.json',JSON.stringify({error:err.stack,diagnostics,pageErrors:errors},null,2));console.error(diagnostics,errors);await page.screenshot({path:'test-output/browser-failure.png',fullPage:true}).catch(()=>{});throw err;}finally{await browser.close();await new Promise(r=>server.close(r));}

@@ -1,5 +1,8 @@
 # Changelog
 
+## v4.7.0 — Structural geology foundation
+- Independent bounded 2D kinematic deformation and synthetic depth image, linked well logs, rasterized external grid import and exports. Mechanical DEM and actual migration remain future work.
+
 ## v4.6.3 — Compact prestack results and gather controls
 - Toolbar trace count and gather count (1–16 adjacent inline columns), explicit regenerate button, gather selector and total trace summary. Bounded aggregate event and memory budgets; export and AVA fit remain scoped to selected gather.
 - Event reference table collapsed by default, expandable on demand with bounded scrolling. Selected trace and CSV/NPY exports retained.
