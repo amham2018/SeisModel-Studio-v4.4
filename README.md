@@ -2,13 +2,13 @@
 
 <img src="logo.svg" alt="SeisModel Studio logo" width="128">
 
-**[Launch SeisModel Studio v4.5 — Live website](https://amham2018.github.io/SeisModel-Studio/)**
+**[Launch SeisModel Studio v4.6 — Live website](https://amham2018.github.io/SeisModel-Studio/)**
 
 Browser-based 2D/3D convolutional synthetic seismic modeling and visualization.
 
-Created by Ameur Hamdane · v4.5 · MIT License
+Created by Ameur Hamdane · v4.6 · MIT License
 
-**Current release:** v4.5, experimental R&D workbench (December 2026). See [validation history](TEST-RESULTS.md) and [development roadmap](ROADMAP.md).
+**Current release:** v4.6, experimental R&D workbench (December 2026). See [validation history](TEST-RESULTS.md) and [development roadmap](ROADMAP.md).
 
 ## Tutorial and documentation
 
@@ -25,6 +25,8 @@ Edit the ordered source fragments under `src/`, then run `node scripts/build.mjs
 Open `index.html` in a modern browser. The application is self-contained; no build, backend, external JavaScript libraries or numerical dataset downloads are needed for modeling. A browser must support Blob-backed Web Workers for parallel generation. Single-thread mode is available.
 
 ## Features
+
+- Optional local-column prestack PP/PS angle and offset gathers, two-term PP AVA fitting and mixed-saturation fluid substitution; see [v4.6 scientific scope](V4.6-SCIENCE.md).
 
 - 50 geological presets and custom structural styles; editable properties and reference links.
 - Post-stack idealized seismic images in time or depth; physical survey geometry and rotated XY coordinates.
