@@ -81,6 +81,11 @@ try{
  await page.evaluate(()=>{const e=document.getElementById('pre46Pick');e.value=5;e.dispatchEvent(new Event('input'));});
  assert.match(await page.locator('#pre46Selected').textContent(),/Trace 6/);
  assert(await page.locator('#pre46EventRows tr').count()>0);
+ assert(!(await page.locator('#pre46EventRows').isVisible()));
+ await page.locator('#pre46EventDetails summary').click();
+ assert(await page.locator('#pre46EventRows').isVisible());
+ await page.locator('#pre46EventDetails summary').click();
+ assert(!(await page.locator('#pre46EventRows').isVisible()));
  await page.evaluate(()=>{const e=document.getElementById('pre46ZoomT');e.value=2;e.dispatchEvent(new Event('input'));});
  assert.match(await page.locator('#pre46DisplayInfo').textContent(),/time 2.00/);
  await page.locator('#pre46ResetView').click();assert.equal(await page.locator('#pre46ZoomT').inputValue(),'1');
